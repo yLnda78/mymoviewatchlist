@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c5cff"><title>The Cinema Archive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#" data-view="home"><span class="brand-icon">C</span><span>THE CINEMA<br><b>ARCHIVE</b></span></a>
+  <div class="side-label">LIBRARY</div>
+  <nav>
+    <button class="nav active" data-view="home">⌂ <span>Overview</span></button>
+    <button class="nav" data-view="actors">♙ <span>Actors</span></button>
+    <button class="nav" data-view="movies">▤ <span>Movie Archive</span></button>
+    <button class="nav" data-view="watchlist">♡ <span>My Watchlist</span></button>
+    <button class="nav" data-view="directors">✦ <span>Directors</span></button>
+    <button class="nav" data-view="genres">▦ <span>Genres</span></button>
+    <button class="nav" data-view="statistics">◷ <span>Statistics</span></button>
+  </nav>
+  <div class="sidebar-bottom"><span class="side-label">YOUR COLLECTION</span><strong id="sideWatched">0</strong><small>films watched</small><p>Every film has a story.<br>Keep yours here.</p></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="kicker">YOUR PERSONAL FILM CORNER</span><h1 id="pageTitle">Your movie corner</h1></div>
+<div class="top-actions"><label class="search"><span>⌕</span><input id="globalSearch" placeholder="Search films, actors, directors..."></label><button class="round-btn" id="settingsBtn" title="Settings">⚙</button></div></header>
+<div id="view-home" class="view active">
+<section class="hero"><div><span class="kicker gold">HELLO, MOVIE LOVER</span><h2>All your favorite<br><em>films, one cozy place.</em></h2><p>Browse the films of 30 favorite actors, build your watchlist, rate what you watch and keep your own little notes.</p><button class="gold-btn" data-view="movies">EXPLORE THE ARCHIVE <span>→</span></button></div><div class="hero-art"><div class="film-reel">✳</div><span>watch<br>rate<br>repeat</span></div></section>
+<section class="stats"><article><small>ACTORS</small><strong id="statActors">20</strong></article><article><small>FILMS IN ARCHIVE</small><strong id="statMovies">0</strong></article><article><small>WATCHED</small><strong id="statWatched">0</strong></article><article><small>REMAINING</small><strong id="statRemaining">0</strong></article><article><small>FAVORITES</small><strong id="statFavorites">0</strong></article></section>
+<section class="section"><div class="section-head"><div><span class="kicker" id="recentKicker">CONTINUE YOUR JOURNEY</span><h2 id="recentTitle">Recently watched</h2></div><button class="plain-link" data-view="watchlist">VIEW WATCHLIST →</button></div><div class="movie-row" id="recentMovies"><div class="empty">Your viewing history will appear here.</div></div></section>
+<section class="section"><div class="section-head"><div><span class="kicker">CURATED DIRECTORY</span><h2>Featured actors</h2></div><button class="plain-link" data-view="actors">ALL ACTORS →</button></div><div class="actor-grid compact" id="homeActors"></div></section>
+<section class="section"><div class="section-head"><div><span class="kicker">NOT SURE WHAT TO WATCH?</span><h2>Random discovery</h2></div><button class="plain-link" id="randomMovie">SURPRISE ME ↗</button></div><div id="randomSlot" class="empty">Finding something fun for you…</div></section>
+</div>
+<div id="view-actors" class="view"><section class="section"><div class="section-head"><div><span class="kicker">YOUR FAVORITE FACES</span><h2>Actors directory</h2></div><button class="gold-btn small-btn" id="loadAll">LOAD ALL FILMOGRAPHIES</button></div><p class="subtext">Tap an actor to see their notable films. Connect TMDB in settings if you want the full filmography and richer details.</p><div class="actor-grid" id="actorGrid"></div></section></div>
+<div id="view-movies" class="view"><section class="section"><div class="section-head"><div><span class="kicker">EVERYTHING IN ONE PLACE</span><h2>Movie archive</h2></div><span class="count" id="movieCount">0 TITLES</span></div><div class="filters"><input id="movieSearch" placeholder="Search movie title, character..."><select id="filterActor"><option value="">All actors</option></select><select id="filterGenre"><option value="">All genres</option></select><select id="filterYear"><option value="">All years</option></select><select id="filterStatus"><option value="">All watch statuses</option><option>Want to Watch</option><option>Currently Watching</option><option>Watched</option><option>On Hold</option><option>Dropped</option></select><select id="sortMovies"><option value="newest">Newest releases</option><option value="oldest">Oldest releases</option><option value="title">Alphabetical</option><option value="rating">Highest rating (needs TMDB)</option><option value="recent">Recently watched</option></select></div><div class="movie-grid" id="movieGrid"></div></section></div>
+<div id="view-watchlist" class="view"><section class="section"><div class="section-head"><div><span class="kicker">YOUR PERSONAL CINEMA</span><h2>My watchlist</h2></div><button class="outline-btn" id="exportBtn">↓ EXPORT BACKUP</button></div><div class="status-tabs" id="statusTabs"><button class="selected" data-status="">All</button><button data-status="Want to Watch">Want to Watch</button><button data-status="Currently Watching">Currently Watching</button><button data-status="Watched">Watched</button><button data-status="On Hold">On Hold</button><button data-status="Dropped">Dropped</button></div><div class="movie-grid" id="watchGrid"></div></section></div>
+<div id="view-directors" class="view"><section class="section"><div class="section-head"><div><span class="kicker">THE PEOPLE BEHIND THE CAMERA</span><h2>Directors</h2></div></div><div class="director-grid" id="directorGrid"></div></section></div>
+<div id="view-genres" class="view"><section class="section"><div class="section-head"><div><span class="kicker">EXPLORE BY MOOD</span><h2>Genre explorer</h2></div></div><div class="genre-grid" id="genreGrid"></div><div class="movie-grid" id="genreMovies"></div></section></div>
+<div id="view-statistics" class="view"><section class="section"><div class="section-head"><div><span class="kicker">YOUR CINEMA HABITS</span><h2>Personal statistics</h2></div></div><div class="stats large-stats" id="personalStats"></div><div class="section"><h2>Most watched genres</h2><div id="genreStats" class="bar-list"></div></div><div class="section"><h2>Favorite actors</h2><div id="favoriteActors" class="bar-list"></div></div></section></div>
+<div id="view-profile" class="view"><button class="plain-link back" data-view="actors">← BACK TO ACTORS</button><div id="profileContent"></div></div>
+<div id="view-detail" class="view"><button class="plain-link back" data-view="movies">← BACK TO ARCHIVE</button><div id="detailContent"></div></div>
+<footer>THE CINEMA ARCHIVE <span>•</span> A PERSONAL FILM CORNER <span class="footer-right">DATA: TMDB · IMAGES &amp; SUMMARIES: WIKIPEDIA · PERSONAL RECORDS STORED LOCALLY</span></footer>
+</main>
+<div class="modal hidden" id="settingsModal"><div class="modal-card"><button class="close" data-close>×</button><span class="kicker gold">CONFIGURATION</span><h2>Archive settings</h2><label>TMDB API Read Access Token or API Key</label><input id="tmdbKey" type="password" placeholder="Paste your TMDB key here"><p class="hint">Get a key from themoviedb.org. The key is stored only in this browser. A TMDB API key is required to retrieve filmographies and metadata.</p><div class="modal-actions"><button class="gold-btn" id="saveKey">SAVE & CONNECT</button><button class="plain-link" id="clearKey">CLEAR KEY</button></div><hr><label>Restore personal backup (.json)</label><input type="file" id="importFile" accept=".json,application/json"></div></div>
+<div class="modal hidden" id="movieModal"><div class="modal-card wide"><button class="close" data-close>×</button><div id="movieModalContent"></div></div></div>
+<div class="toast" id="toast"></div><script src="actors-data.js"></script><script src="movies-data.js"></script><script src="app.js"></script>
+</body></html>
